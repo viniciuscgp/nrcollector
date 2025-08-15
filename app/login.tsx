@@ -1,9 +1,9 @@
 import { useAuth } from '@/context/AuthContext';
+import { Colors } from '@/context/Colors';
 import api, { setApiToken } from '@/services/api';
 import { useNavigation, useRouter } from 'expo-router';
 import { useLayoutEffect, useState } from 'react';
 import { Button, Image, KeyboardAvoidingView, Platform, StyleSheet, TextInput, useColorScheme, View } from 'react-native';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 
 export default function LoginScreen() {
     const router = useRouter();
@@ -43,7 +43,7 @@ export default function LoginScreen() {
         >
             <View style={styles.container}>
                 <Image
-                    source={require('../assets/images/logotipo_nrmesas.png')}
+                    source={require('../assets/images/logo2.png')}
                     style={styles.logo}
                 />
 

@@ -29,15 +29,18 @@ export default function CodigoScreen() {
   }, []);
 
   const confirmarCodigo = async () => {
-    const product:Product = await ProductsService.getProductById(code);
-    if(product){
-      router.push(`./quantity?product_id=${String(product.id)}`);
-    } else {
+    let product: Product | null = null;
+    try {
+      product = await ProductsService.getProductById(code);
+      router.push(`./quantity?product_id=${String(product.id)}&product_name=${encodeURIComponent(product.name)}`);
+    } catch (error) {
       alert('Produto não encontrado');
+      setCode('');
+      codeRef.current?.focus();
     }
-  };
+  }
 
-    return (
+  return (
     <KeyboardAvoidingView
       style={styles.container}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -59,8 +62,8 @@ export default function CodigoScreen() {
 
       <View style={styles.buttonArea}>
         <TouchableOpacity
-          style={code ?[styles.button, { backgroundColor: '#28a745' }]:
-                       [styles.button, { backgroundColor: '#AABBAA' }]}
+          style={code ? [styles.button, { backgroundColor: '#28a745' }] :
+            [styles.button, { backgroundColor: '#AABBAA' }]}
           onPress={confirmarCodigo}
           disabled={!code}
         >

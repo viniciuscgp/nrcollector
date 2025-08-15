@@ -1,5 +1,5 @@
 import { ProductCollection } from '@/model/ProductCollection';
-import { ProductsCollectionsService } from '@/services/products_collections_service copy';
+import { ProductsCollectionsService } from '@/services/products_collections_service';
 import { MaterialIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -17,6 +17,7 @@ import {
 
 export default function ConfirmScreen() {
   const [loading, setLoading] = useState(false);
+  const { product_name } = useLocalSearchParams();      
   const { product_id } = useLocalSearchParams();      
   const { quantity } = useLocalSearchParams();      
   
@@ -31,7 +32,7 @@ export default function ConfirmScreen() {
 
       await ProductsCollectionsService.add(tableProduct);
 
-      Alert.alert('Pedido confirmado com sucesso!');
+      Alert.alert('Coleta enviada com sucesso!');
       router.replace('./codigo');
     } catch (err: any) {
       Alert.alert('Erro', err.message || 'Falha ao enviar a coleta.');
@@ -46,10 +47,10 @@ export default function ConfirmScreen() {
         style={styles.container}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <Text style={styles.title}>Confirmar Pedido</Text>
+        <Text style={styles.title}>Confirmar Coleta</Text>
 
         <View style={styles.infoBox}>
-          <InfoRow label="Produto" value={product_id as string} icon="restaurant-menu" />
+          <InfoRow label="Produto" value={product_name as string} icon="inventory" />
           <InfoRow label="Quantidade" value={quantity as string} icon="plus-one" />
         </View>
 
@@ -57,7 +58,7 @@ export default function ConfirmScreen() {
           <ActivityIndicator size="large" color="#007bff" />
         ) : (
           <TouchableOpacity style={styles.confirmButton} onPress={handleConfirm}>
-            <Text style={styles.confirmButtonText}>Confirmar Pedido</Text>
+            <Text style={styles.confirmButtonText}>Confirmar Coleta</Text>
           </TouchableOpacity>
         )}
       </KeyboardAvoidingView>

@@ -9,6 +9,4 @@ export class ProductsCollectionsService {
         console.log(url);
         await api.post(url, p);
     }
-
-
 }

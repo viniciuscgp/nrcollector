@@ -31,7 +31,7 @@ export default function QRCodeScanner2({ onScanned, onClose }: QRCodeScannerProp
     <View style={styles.container}>
       <CameraView
         onBarcodeScanned={scanned ? undefined : handleBarcodeScanned}
-        barcodeScannerSettings={{ barcodeTypes: ["qr", "pdf417"] }}
+        barcodeScannerSettings={{ barcodeTypes: ["ean13"] }}
         style={StyleSheet.absoluteFillObject}
       />
       <View style={styles.footer}>

@@ -16,6 +16,10 @@ export default function QuantityScreen() {
     const inputRef = useRef<TextInput>(null);
     const [needToClear, setNeedToClear] = useState(true);
 
+    const quantity = parseInt(qtde);
+    const { product_id } = useLocalSearchParams();
+    const { product_name } = useLocalSearchParams();
+
     useLayoutEffect(() => {
         navigation.setOptions({ title: 'Digite a quantidade' });
     }, [navigation]);
@@ -33,11 +37,9 @@ export default function QuantityScreen() {
     );
 
     const handleConfirm = () => {
-        const quantity = parseInt(qtde);
-        const { product_id } = useLocalSearchParams();
         if (!isNaN(quantity) && quantity > 0) {
             setNeedToClear(true);
-            router.push(`./confirm?product_id=${product_id}&quantity=${quantity}`);
+            router.push(`./confirm?product_id=${product_id}&quantity=${quantity}&product_name=${encodeURIComponent(product_name as string)}`);
         } else {
             alert("Informe a quantidade")
         }
@@ -48,6 +50,7 @@ export default function QuantityScreen() {
             style={styles.container}
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
+            <Text style={styles.title}>{product_name}</Text>
             <Text style={styles.title}>Quantidade</Text>
 
             <TextInput
